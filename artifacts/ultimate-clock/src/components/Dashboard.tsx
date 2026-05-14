@@ -8,6 +8,8 @@ import { DevTime } from "@/components/DevTime";
 import { AstronomyTime } from "@/components/AstronomyTime";
 import { StopwatchTimer } from "@/components/StopwatchTimer";
 import { Pomodoro } from "@/components/Pomodoro";
+import { AlarmClock } from "@/components/AlarmClock";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
@@ -37,6 +39,7 @@ export function Dashboard() {
                 <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                 <span className="sr-only">Toggle theme</span>
               </Button>
+              <span className="text-xs text-muted-foreground hidden sm:block font-mono">by حسين ضياء • MDRTech</span>
             </nav>
           </div>
         </div>
@@ -45,9 +48,11 @@ export function Dashboard() {
       <main className="flex-1 container mx-auto max-w-screen-2xl p-4 md:p-8 flex flex-col gap-12 pb-24">
         <MainClock />
         
-        <Tabs defaultValue="world" className="w-full">
+        <Tabs defaultValue="alarm" className="w-full">
           <div className="flex justify-start md:justify-center mb-8 overflow-x-auto scrollbar-none w-full">
             <TabsList className="glass border h-auto flex-nowrap p-1 gap-1 min-w-max mx-auto md:mx-0">
+              <TabsTrigger value="alarm" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Alarm</TabsTrigger>
+              <TabsTrigger value="music" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Music</TabsTrigger>
               <TabsTrigger value="world" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">World Clock</TabsTrigger>
               <TabsTrigger value="scientific" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Scientific</TabsTrigger>
               <TabsTrigger value="calendars" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Calendars</TabsTrigger>
@@ -58,6 +63,12 @@ export function Dashboard() {
             </TabsList>
           </div>
           
+          <TabsContent value="alarm" className="focus-visible:outline-none">
+            <AlarmClock />
+          </TabsContent>
+          <TabsContent value="music" className="focus-visible:outline-none">
+            <MusicPlayer />
+          </TabsContent>
           <TabsContent value="world" className="focus-visible:outline-none">
             <WorldClock />
           </TabsContent>
@@ -81,6 +92,14 @@ export function Dashboard() {
           </TabsContent>
         </Tabs>
       </main>
+
+      <footer className="border-t border-border/20 py-6 px-4 text-center">
+        <div className="flex flex-col items-center gap-2">
+          <span className="font-extrabold text-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">MDRTech</span>
+          <span className="text-muted-foreground text-sm">صُنع بعناية بواسطة <span className="text-foreground font-medium">حسين ضياء</span></span>
+          <span className="text-muted-foreground text-xs">Ultimate Clock — المرجع الرسمي للوقت</span>
+        </div>
+      </footer>
     </div>
   );
 }
