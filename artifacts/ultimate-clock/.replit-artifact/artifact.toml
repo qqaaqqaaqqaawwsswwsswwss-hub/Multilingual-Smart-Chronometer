@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Ultimate Clock"
+version = "1.0.0"
+id = "artifacts/ultimate-clock"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26099
+
+[services.development]
+run = "pnpm --filter @workspace/ultimate-clock run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ultimate-clock", "run", "build" ]
+publicDir = "artifacts/ultimate-clock/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26099"
+BASE_PATH = "/"
