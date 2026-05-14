@@ -31,18 +31,18 @@ export function DevTime() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {langs.map(l => (
-        <Card key={l.name} className="flex flex-col overflow-hidden group">
+        <Card key={l.name} className="flex flex-col w-full overflow-hidden group glass">
           <div className="px-4 py-2 border-b bg-muted/30 flex justify-between items-center">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full" style={{ backgroundColor: l.color }} />
               <span className="font-semibold text-sm">{l.name}</span>
             </div>
           </div>
-          <div className="p-4 bg-zinc-950 dark:bg-zinc-950 text-zinc-300 font-mono text-xs flex flex-col gap-3">
-            <div className="text-zinc-400 select-all">{l.code}</div>
+          <div className="p-4 bg-zinc-950 dark:bg-zinc-950 text-zinc-300 font-mono text-xs flex flex-col gap-3 w-full overflow-x-auto scrollbar-none">
+            <div className="text-zinc-400 select-all whitespace-nowrap">{l.code}</div>
             <div className="flex items-center justify-between group/val">
-              <div className="text-green-400 font-bold truncate pr-4">➔ {l.getVal(now)}</div>
-              <Button variant="ghost" size="icon" className="h-6 w-6 text-zinc-500 hover:text-zinc-100 opacity-0 group-hover/val:opacity-100" onClick={() => handleCopy(l.getVal(now))}>
+              <div className="text-green-400 font-bold whitespace-nowrap pr-4">➔ {l.getVal(now)}</div>
+              <Button variant="ghost" size="icon" className="h-6 w-6 text-zinc-500 hover:text-zinc-100 opacity-100 sm:opacity-0 group-hover/val:opacity-100 shrink-0" onClick={() => handleCopy(l.getVal(now))}>
                 <Copy className="h-3 w-3" />
               </Button>
             </div>

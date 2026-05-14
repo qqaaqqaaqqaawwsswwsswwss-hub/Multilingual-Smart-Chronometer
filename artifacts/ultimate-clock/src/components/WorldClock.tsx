@@ -21,7 +21,7 @@ export function WorldClock() {
   const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" data-testid="world-clock-grid">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4" data-testid="world-clock-grid">
       {CITIES.map(city => {
         const isLocal = city.tz === localTz;
         const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: city.tz, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: false });
@@ -34,18 +34,18 @@ export function WorldClock() {
         const offsetStr = diffHours >= 0 ? `+${diffHours}` : `${diffHours}`;
 
         return (
-          <Card key={city.name} className={`p-4 flex flex-col gap-2 relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/50 ${isLocal ? 'border-primary shadow-[0_0_15px_-3px_hsl(var(--primary))]' : ''}`}>
+          <Card key={city.name} className={`min-h-0 p-3 sm:p-4 flex flex-col gap-1 sm:gap-2 relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/50 ${isLocal ? 'border-primary shadow-[0_0_15px_-3px_hsl(var(--primary))]' : ''}`}>
             {isLocal && <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-[10px] uppercase font-bold px-2 py-0.5 rounded-bl-lg">Local</div>}
             <div className="flex justify-between items-start">
               <div className="font-semibold flex items-center gap-2">
                 <span className="text-xl">{city.flag}</span>
                 <span>{city.name}</span>
               </div>
-              <div className="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">UTC{offsetStr}</div>
+              <div className="text-[10px] sm:text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">UTC{offsetStr}</div>
             </div>
             <div>
-              <div className="text-3xl font-mono tabular-nums font-bold tracking-tight">{timeFmt.format(now)}</div>
-              <div className="text-sm text-muted-foreground">{dateFmt.format(now)}</div>
+              <div className="text-2xl sm:text-3xl font-mono tabular-nums font-bold tracking-tight">{timeFmt.format(now)}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground">{dateFmt.format(now)}</div>
             </div>
           </Card>
         );

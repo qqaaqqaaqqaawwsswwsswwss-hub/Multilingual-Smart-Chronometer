@@ -14,18 +14,18 @@ function ValueCard({ title, value, unit = "" }: { title: string, value: number |
   };
 
   return (
-    <Card className="p-4 flex flex-col justify-between group">
+    <Card className="p-4 flex flex-col justify-between group border-l-2 border-l-primary glass">
       <div className="flex justify-between items-center mb-2">
         <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-widest">{title}</h3>
         <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={handleCopy}>
           <Copy className="h-3 w-3" />
         </Button>
       </div>
-      <div className="flex items-baseline gap-2 overflow-x-auto pb-1 no-scrollbar">
-        <span className="text-2xl lg:text-3xl font-mono tabular-nums font-bold text-primary truncate">
+      <div className="flex items-baseline gap-2 overflow-x-auto pb-1 scrollbar-none w-full">
+        <span className="text-2xl lg:text-3xl font-mono tabular-nums font-bold text-primary truncate max-w-full block" title={value.toString()}>
           {typeof value === 'number' ? value.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 5 }) : value}
         </span>
-        {unit && <span className="text-xs text-muted-foreground">{unit}</span>}
+        {unit && <span className="text-xs text-muted-foreground whitespace-nowrap">{unit}</span>}
       </div>
     </Card>
   );
@@ -35,7 +35,7 @@ export function ScientificTime() {
   const now = useTime(1000);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="scientific-grid">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="scientific-grid">
       <ValueCard title="Unix Timestamp" value={Math.floor(now.getTime() / 1000)} unit="s" />
       <ValueCard title="Unix (ms)" value={now.getTime()} unit="ms" />
       <ValueCard title="POSIX Time" value={getPOSIX(now)} unit="s" />

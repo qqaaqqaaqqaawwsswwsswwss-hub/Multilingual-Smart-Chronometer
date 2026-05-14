@@ -73,7 +73,7 @@ function Stopwatch() {
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="font-mono text-6xl md:text-8xl font-bold tabular-nums tracking-tighter text-foreground">
+      <div className="font-mono text-[clamp(3rem,12vw,6rem)] md:text-8xl font-bold tabular-nums tracking-tighter text-foreground glow-text-primary">
         {formatMs(elapsed)}
       </div>
       {laps.length > 0 && (
@@ -81,20 +81,20 @@ function Stopwatch() {
           Lap: {formatMs(currentLapElapsed)}
         </div>
       )}
-      <div className="flex gap-3 flex-wrap justify-center">
+      <div className="flex gap-3 flex-wrap justify-center w-full max-w-sm">
         {!running ? (
-          <Button onClick={start} className="w-28" data-testid="btn-stopwatch-start">
+          <Button onClick={start} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-start">
             {elapsed === 0 ? "Start" : "Resume"}
           </Button>
         ) : (
-          <Button onClick={stop} variant="secondary" className="w-28" data-testid="btn-stopwatch-stop">
+          <Button onClick={stop} variant="secondary" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-stop">
             Stop
           </Button>
         )}
-        <Button onClick={lap} variant="outline" disabled={!running} className="w-28" data-testid="btn-stopwatch-lap">
+        <Button onClick={lap} variant="outline" disabled={!running} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-lap">
           Lap
         </Button>
-        <Button onClick={reset} variant="outline" className="w-28" data-testid="btn-stopwatch-reset">
+        <Button onClick={reset} variant="outline" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-reset">
           Reset
         </Button>
       </div>
@@ -183,19 +183,19 @@ function CountdownTimer() {
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="relative flex items-center justify-center w-40 h-40">
-        <svg className="absolute inset-0 -rotate-90" viewBox="0 0 120 120" width="160" height="160">
-          <circle cx="60" cy="60" r="54" fill="none" stroke="hsl(var(--border))" strokeWidth="8" />
+      <div className="relative flex items-center justify-center w-[180px] h-[180px] md:w-[220px] md:h-[220px]">
+        <svg className="absolute inset-0 -rotate-90" viewBox="0 0 120 120" width="100%" height="100%">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="hsl(var(--border))" strokeWidth="6" />
           <circle
             cx="60" cy="60" r="54" fill="none"
-            stroke="hsl(var(--primary))" strokeWidth="8"
+            stroke="hsl(var(--primary))" strokeWidth="6"
             strokeDasharray={circumference}
             strokeDashoffset={circumference * (1 - progress)}
             strokeLinecap="round"
             style={{ transition: "stroke-dashoffset 0.1s linear" }}
           />
         </svg>
-        <span className={`font-mono text-3xl font-bold tabular-nums z-10 ${finished ? "text-destructive animate-pulse" : ""}`}>
+        <span className={`font-mono text-[clamp(2rem,8vw,3rem)] font-bold tabular-nums z-10 glow-text-primary ${finished ? "text-destructive animate-pulse" : ""}`}>
           {formatTimerMs(displayMs)}
         </span>
       </div>
@@ -211,46 +211,49 @@ function CountdownTimer() {
           <div className="flex flex-col gap-1">
             <Label className="text-xs text-muted-foreground text-center">HH</Label>
             <Input
-              className="w-16 text-center font-mono"
+              className="w-14 sm:w-16 h-12 text-center font-mono text-lg"
               value={hours}
               onChange={(e) => setHours(e.target.value.replace(/\D/g, "").slice(0, 2))}
               data-testid="input-timer-hours"
+              inputMode="numeric"
             />
           </div>
-          <span className="text-2xl font-bold mb-1">:</span>
+          <span className="text-2xl font-bold mb-2">:</span>
           <div className="flex flex-col gap-1">
             <Label className="text-xs text-muted-foreground text-center">MM</Label>
             <Input
-              className="w-16 text-center font-mono"
+              className="w-14 sm:w-16 h-12 text-center font-mono text-lg"
               value={minutes}
               onChange={(e) => setMinutes(e.target.value.replace(/\D/g, "").slice(0, 2))}
               data-testid="input-timer-minutes"
+              inputMode="numeric"
             />
           </div>
-          <span className="text-2xl font-bold mb-1">:</span>
+          <span className="text-2xl font-bold mb-2">:</span>
           <div className="flex flex-col gap-1">
             <Label className="text-xs text-muted-foreground text-center">SS</Label>
             <Input
-              className="w-16 text-center font-mono"
+              className="w-14 sm:w-16 h-12 text-center font-mono text-lg"
               value={seconds}
               onChange={(e) => setSeconds(e.target.value.replace(/\D/g, "").slice(0, 2))}
               data-testid="input-timer-seconds"
+              inputMode="numeric"
             />
           </div>
         </div>
       )}
 
-      <div className="flex gap-3 flex-wrap justify-center">
+      <div className="flex gap-3 flex-wrap justify-center w-full max-w-sm">
         {!running ? (
-          <Button onClick={start} className="w-28" disabled={totalMs === 0 && remaining === null} data-testid="btn-timer-start">
+          <Button onClick={start} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" disabled={totalMs === 0 && remaining === null} data-testid="btn-timer-start">
             {remaining !== null ? "Resume" : "Start"}
           </Button>
         ) : (
-          <Button onClick={stop} variant="secondary" className="w-28" data-testid="btn-timer-stop">
+          <Button onClick={stop} variant="secondary" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-timer-stop">
             Pause
           </Button>
         )}
-        <Button onClick={reset} variant="outline" className="w-28" data-testid="btn-timer-reset">
+        <Button onClick={reset} variant="outline" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-timer-reset">
           Reset
         </Button>
       </div>

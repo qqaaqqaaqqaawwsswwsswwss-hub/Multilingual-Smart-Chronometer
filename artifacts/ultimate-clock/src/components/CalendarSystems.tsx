@@ -4,9 +4,9 @@ import { Card } from "@/components/ui/card";
 
 function CalendarCard({ title, value }: { title: string, value: string }) {
   return (
-    <Card className="p-5 flex flex-col justify-center border-l-4 border-l-primary hover:bg-muted/20 transition-colors">
+    <Card className="p-5 flex flex-col justify-center border-l-2 border-l-primary hover:bg-muted/20 transition-colors glass">
       <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1">{title}</h3>
-      <p className="text-lg lg:text-xl font-medium">{value}</p>
+      <p className="text-lg lg:text-xl font-medium truncate block w-full" title={value}>{value}</p>
     </Card>
   );
 }
@@ -18,7 +18,7 @@ export function CalendarSystems() {
   const julian = "Proleptic Julian logic omitted for brevity"; // Could implement, but approx is fine
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" data-testid="calendar-grid">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6" data-testid="calendar-grid">
       <CalendarCard title="Gregorian" value={gregorian} />
       <CalendarCard title="Islamic / Hijri" value={getIslamicDate(now)} />
       <CalendarCard title="Hebrew" value={getHebrewDate(now)} />

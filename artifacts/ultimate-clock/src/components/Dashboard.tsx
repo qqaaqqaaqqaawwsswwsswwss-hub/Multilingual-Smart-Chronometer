@@ -7,6 +7,7 @@ import { CalendarSystems } from "@/components/CalendarSystems";
 import { DevTime } from "@/components/DevTime";
 import { AstronomyTime } from "@/components/AstronomyTime";
 import { StopwatchTimer } from "@/components/StopwatchTimer";
+import { Pomodoro } from "@/components/Pomodoro";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
@@ -16,12 +17,12 @@ export function Dashboard() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div className="min-h-[100dvh] bg-background text-foreground flex flex-col font-sans">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="min-h-[100dvh] bg-background text-foreground flex flex-col font-sans overflow-x-hidden">
+      <header className="sticky top-0 z-50 w-full border-b border-border/20 glass">
         <div className="container mx-auto flex h-14 max-w-screen-2xl items-center px-4">
           <div className="mr-4 flex">
             <a className="mr-6 flex items-center space-x-2" href="/">
-              <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">Ultimate Clock</span>
+              <span className="font-extrabold text-xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">Ultimate Clock</span>
             </a>
           </div>
           <div className="flex flex-1 items-center justify-end space-x-2">
@@ -45,14 +46,15 @@ export function Dashboard() {
         <MainClock />
         
         <Tabs defaultValue="world" className="w-full">
-          <div className="flex justify-center mb-8">
-            <TabsList className="bg-card border h-auto flex-wrap p-1 gap-1">
-              <TabsTrigger value="world" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">World Clock</TabsTrigger>
-              <TabsTrigger value="scientific" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Scientific</TabsTrigger>
-              <TabsTrigger value="calendars" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Calendars</TabsTrigger>
-              <TabsTrigger value="dev" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Developer</TabsTrigger>
-              <TabsTrigger value="tools" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Stopwatch</TabsTrigger>
-              <TabsTrigger value="astronomy" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Astronomy</TabsTrigger>
+          <div className="flex justify-start md:justify-center mb-8 overflow-x-auto scrollbar-none w-full">
+            <TabsList className="glass border h-auto flex-nowrap p-1 gap-1 min-w-max mx-auto md:mx-0">
+              <TabsTrigger value="world" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">World Clock</TabsTrigger>
+              <TabsTrigger value="scientific" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Scientific</TabsTrigger>
+              <TabsTrigger value="calendars" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Calendars</TabsTrigger>
+              <TabsTrigger value="dev" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Developer</TabsTrigger>
+              <TabsTrigger value="tools" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Stopwatch</TabsTrigger>
+              <TabsTrigger value="pomodoro" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Pomodoro</TabsTrigger>
+              <TabsTrigger value="astronomy" className="data-[state=active]:border data-[state=active]:border-primary/50 data-[state=active]:glow-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground border border-transparent">Astronomy</TabsTrigger>
             </TabsList>
           </div>
           
@@ -70,6 +72,9 @@ export function Dashboard() {
           </TabsContent>
           <TabsContent value="tools" className="focus-visible:outline-none">
             <StopwatchTimer />
+          </TabsContent>
+          <TabsContent value="pomodoro" className="focus-visible:outline-none">
+            <Pomodoro />
           </TabsContent>
           <TabsContent value="astronomy" className="focus-visible:outline-none">
             <AstronomyTime />
