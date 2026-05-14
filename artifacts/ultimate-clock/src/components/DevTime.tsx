@@ -25,7 +25,7 @@ export function DevTime() {
 
   const handleCopy = (val: string) => {
     navigator.clipboard.writeText(val);
-    toast({ title: "Copied output", duration: 2000 });
+    toast({ title: "تم نسخ المخرجات", duration: 2000 });
   };
 
   return (

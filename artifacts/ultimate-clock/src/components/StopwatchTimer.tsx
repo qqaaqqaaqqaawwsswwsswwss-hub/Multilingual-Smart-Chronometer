@@ -84,22 +84,22 @@ function Stopwatch() {
       <div className="flex gap-3 flex-wrap justify-center w-full max-w-sm">
         {!running ? (
           <Button onClick={start} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-start">
-            {elapsed === 0 ? "Start" : "Resume"}
+            {elapsed === 0 ? "بدء" : "استئناف"}
           </Button>
         ) : (
           <Button onClick={stop} variant="secondary" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-stop">
-            Stop
+            إيقاف
           </Button>
         )}
         <Button onClick={lap} variant="outline" disabled={!running} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-lap">
-          Lap
+          لفة
         </Button>
         <Button onClick={reset} variant="outline" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-stopwatch-reset">
-          Reset
+          إعادة
         </Button>
       </div>
       {laps.length > 0 && (
-        <div className="w-full max-w-sm space-y-2 max-h-48 overflow-y-auto">
+        <div className="w-full max-w-sm space-y-2 max-h-48 overflow-y-auto pr-2">
           {laps.slice().reverse().map((lapTime, i) => {
             const lapNum = laps.length - i;
             const prev = lapNum > 1 ? laps[lapNum - 2] : 0;
@@ -109,9 +109,9 @@ function Stopwatch() {
                 className="flex justify-between items-center px-4 py-2 rounded-lg bg-card border font-mono text-sm"
                 data-testid={`row-lap-${lapNum}`}
               >
-                <span className="text-muted-foreground">Lap {lapNum}</span>
-                <span>{formatMs(lapTime - prev)}</span>
-                <span className="text-muted-foreground">{formatMs(lapTime)}</span>
+                <span className="text-muted-foreground">لفة {lapNum}</span>
+                <span dir="ltr">{formatMs(lapTime - prev)}</span>
+                <span className="text-muted-foreground" dir="ltr">{formatMs(lapTime)}</span>
               </div>
             );
           })}
@@ -195,19 +195,19 @@ function CountdownTimer() {
             style={{ transition: "stroke-dashoffset 0.1s linear" }}
           />
         </svg>
-        <span className={`font-mono text-[clamp(2rem,8vw,3rem)] font-bold tabular-nums z-10 glow-text-primary ${finished ? "text-destructive animate-pulse" : ""}`}>
+        <span className={`font-mono text-[clamp(2rem,8vw,3rem)] font-bold tabular-nums z-10 glow-text-primary ${finished ? "text-destructive animate-pulse" : ""}`} dir="ltr">
           {formatTimerMs(displayMs)}
         </span>
       </div>
 
       {finished && (
         <div className="text-destructive font-semibold text-lg animate-pulse" data-testid="text-timer-finished">
-          Time is up!
+          انتهى الوقت!
         </div>
       )}
 
       {!running && remaining === null && (
-        <div className="flex gap-3 items-end">
+        <div className="flex gap-3 items-end" dir="ltr">
           <div className="flex flex-col gap-1">
             <Label className="text-xs text-muted-foreground text-center">HH</Label>
             <Input
@@ -246,15 +246,15 @@ function CountdownTimer() {
       <div className="flex gap-3 flex-wrap justify-center w-full max-w-sm">
         {!running ? (
           <Button onClick={start} className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" disabled={totalMs === 0 && remaining === null} data-testid="btn-timer-start">
-            {remaining !== null ? "Resume" : "Start"}
+            {remaining !== null ? "استئناف" : "بدء"}
           </Button>
         ) : (
           <Button onClick={stop} variant="secondary" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-timer-stop">
-            Pause
+            إيقاف مؤقت
           </Button>
         )}
         <Button onClick={reset} variant="outline" className="min-w-[100px] h-12 flex-1 sm:flex-none text-base" data-testid="btn-timer-reset">
-          Reset
+          إعادة
         </Button>
       </div>
     </div>
@@ -272,14 +272,14 @@ export function StopwatchTimer() {
           onClick={() => setTab("stopwatch")}
           data-testid="btn-tab-stopwatch"
         >
-          Stopwatch
+          ساعة الإيقاف
         </Button>
         <Button
           variant={tab === "timer" ? "default" : "outline"}
           onClick={() => setTab("timer")}
           data-testid="btn-tab-timer"
         >
-          Countdown Timer
+          المؤقت التنازلي
         </Button>
       </div>
       <Card className="p-8">

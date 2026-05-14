@@ -61,62 +61,61 @@ export function AstronomyTime() {
   return (
     <section className="flex flex-col gap-8" data-testid="section-astronomy">
       <div>
-        <h2 className="text-xl font-semibold mb-1">Moon</h2>
-        <p className="text-muted-foreground text-sm mb-5">Lunar phase and illumination computed from the synodic cycle</p>
+        <h2 className="text-xl font-semibold mb-1">القمر</h2>
+        <p className="text-muted-foreground text-sm mb-5">طور القمر ونسبة الإضاءة محسوبة من الدورة القمرية</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <InfoCard
-            label="Moon Phase"
+            label="طور القمر"
             value={`${moon.emoji} ${moon.name}`}
-            sub={`Cycle: ${(moon.phase * 100).toFixed(1)}%`}
+            sub={`الدورة: ${(moon.phase * 100).toFixed(1)}%`}
           />
           <InfoCard
-            label="Illumination"
+            label="نسبة الإضاءة"
             value={`${moon.illumination.toFixed(1)}%`}
-            sub="Fraction of moon lit"
+            sub="نسبة سطح القمر المضيء"
           />
           <InfoCard
-            label="Days to Full Moon"
-            value={`${daysToFullMoon} days`}
-            sub="Approximate"
+            label="أيام حتى البدر"
+            value={`${daysToFullMoon} أيام`}
+            sub="تقريبي"
           />
           <InfoCard
-            label="Lunar Age"
-            value={`${(moon.phase * 29.53).toFixed(1)} days`}
-            sub="Since last new moon"
+            label="عمر القمر"
+            value={`${(moon.phase * 29.53).toFixed(1)} أيام`}
+            sub="منذ آخر هلال"
           />
         </div>
       </div>
 
       <div>
-        <h2 className="text-xl font-semibold mb-1">Solar</h2>
-        <p className="text-muted-foreground text-sm mb-5">Approximate sunrise/sunset for latitude 0 (equator baseline). Values shift based on your timezone offset.</p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <h2 className="text-xl font-semibold mb-1">الشمس</h2>
+        <p className="text-muted-foreground text-sm mb-5">شروق وغروب الشمس التقريبي عند خط الاستواء</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4" dir="ltr">
           <InfoCard
-            label="Sunrise"
+            label="الشروق"
             value={sun.sunrise}
-            sub="Local approx."
+            sub="توقيت محلي تقريبي"
           />
           <InfoCard
-            label="Solar Noon"
+            label="الظهيرة الشمسية"
             value={sun.noon}
-            sub="Sun at zenith"
+            sub="الشمس في الذروة"
           />
           <InfoCard
-            label="Sunset"
+            label="الغروب"
             value={sun.sunset}
-            sub="Local approx."
+            sub="توقيت محلي تقريبي"
           />
           <InfoCard
-            label="Day Length"
+            label="طول النهار"
             value={`${sun.dayLengthH}h ${sun.dayLengthM}m`}
-            sub="Daylight hours"
+            sub="ساعات الضوء"
           />
         </div>
       </div>
 
       <div className="p-4 rounded-xl border bg-muted/30 text-muted-foreground text-xs">
-        All astronomical data is computed in-browser using pure mathematics. Sunrise/sunset is approximated at the equator
-        (latitude 0) adjusted for your UTC offset. For precise local data, geographic coordinates are required.
+        يتم حساب جميع البيانات الفلكية في المتصفح باستخدام الرياضيات البحتة. يتم تقريب الشروق/الغروب عند خط الاستواء (خط العرض 0) وتعديله حسب منطقتك الزمنية.
       </div>
     </section>
   );

@@ -35,15 +35,15 @@ export function WorldClock() {
 
         return (
           <Card key={city.name} className={`min-h-0 p-3 sm:p-4 flex flex-col gap-1 sm:gap-2 relative overflow-hidden transition-all duration-300 hover:shadow-md hover:border-primary/50 ${isLocal ? 'border-primary shadow-[0_0_15px_-3px_hsl(var(--primary))]' : ''}`}>
-            {isLocal && <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-[10px] uppercase font-bold px-2 py-0.5 rounded-bl-lg">Local</div>}
+            {isLocal && <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-[10px] uppercase font-bold px-2 py-0.5 rounded-bl-lg">محلي</div>}
             <div className="flex justify-between items-start">
               <div className="font-semibold flex items-center gap-2">
                 <span className="text-xl">{city.flag}</span>
                 <span>{city.name}</span>
               </div>
-              <div className="text-[10px] sm:text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">UTC{offsetStr}</div>
+              <div className="text-[10px] sm:text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded" dir="ltr">UTC{offsetStr}</div>
             </div>
-            <div>
+            <div dir="ltr" className="text-right">
               <div className="text-2xl sm:text-3xl font-mono tabular-nums font-bold tracking-tight">{timeFmt.format(now)}</div>
               <div className="text-xs sm:text-sm text-muted-foreground">{dateFmt.format(now)}</div>
             </div>

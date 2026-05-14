@@ -228,41 +228,52 @@ export function AlarmClock() {
     if (firingAlarm) {
       const snoozeTime = Date.now() + 5 * 60 * 1000;
       setAlarms(alarms.map(a => a.id === firingAlarm.id ? { ...a, snoozedUntil: snoozeTime } : a));
-      toast({ title: "Snoozed", description: "Alarm will sound again in 5 minutes" });
+      toast({ title: "تم الغفوة", description: "سيرن المنبّه مرة أخرى بعد ٥ دقائق" });
     }
     setFiringAlarm(null);
   };
 
   const formatTimeDisplay = (time: string) => {
     const [h, m] = time.split(':').map(Number);
-    const ampm = h >= 12 ? 'PM' : 'AM';
+    const ampm = h >= 12 ? 'م' : 'ص';
     const h12 = h % 12 || 12;
     return `${h12.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
   };
 
+  const ARABIC_DAYS = {
+    Mon: "الاثنين",
+    Tue: "الثلاثاء",
+    Wed: "الأربعاء",
+    Thu: "الخميس",
+    Fri: "الجمعة",
+    Sat: "السبت",
+    Sun: "الأحد"
+  };
+  const SHORT_ARABIC_DAYS = { Mon: "ن", Tue: "ث", Wed: "ر", Thu: "خ", Fri: "ج", Sat: "س", Sun: "ح" };
+
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col gap-6" data-testid="section-alarms">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold flex items-center gap-2"><BellRing className="w-6 h-6 text-primary" /> Alarms</h2>
+        <h2 className="text-2xl font-bold flex items-center gap-2"><BellRing className="w-6 h-6 text-primary" /> المنبّهات</h2>
         <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
           <DialogTrigger asChild>
-            <Button data-testid="btn-add-alarm"><Plus className="w-4 h-4 mr-2" /> Add Alarm</Button>
+            <Button data-testid="btn-add-alarm"><Plus className="w-4 h-4 ml-2" /> إضافة منبّه</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>Add New Alarm</DialogTitle>
+              <DialogTitle>إضافة منبّه جديد</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid gap-2">
-                <Label>Time</Label>
-                <Input type="time" value={newTime} onChange={e => setNewTime(e.target.value)} className="text-xl font-mono" />
+                <Label>الوقت</Label>
+                <Input type="time" value={newTime} onChange={e => setNewTime(e.target.value)} className="text-xl font-mono text-left" dir="ltr" />
               </div>
               <div className="grid gap-2">
-                <Label>Label</Label>
-                <Input value={newLabel} onChange={e => setNewLabel(e.target.value)} placeholder="Wake Up" />
+                <Label>الاسم</Label>
+                <Input value={newLabel} onChange={e => setNewLabel(e.target.value)} placeholder="استيقاظ" />
               </div>
               <div className="grid gap-2">
-                <Label>Repeat</Label>
+                <Label>التكرار</Label>
                 <div className="flex flex-wrap gap-2">
                   {DAYS.map(day => (
                     <Button
@@ -273,28 +284,29 @@ export function AlarmClock() {
                       onClick={() => {
                         setNewDays(prev => prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]);
                       }}
+                      title={ARABIC_DAYS[day]}
                     >
-                      {day.charAt(0)}
+                      {SHORT_ARABIC_DAYS[day]}
                     </Button>
                   ))}
                 </div>
-                <div className="text-xs text-muted-foreground">{newDays.length === 0 ? "Sounds once" : "Repeats on selected days"}</div>
+                <div className="text-xs text-muted-foreground">{newDays.length === 0 ? "يرن مرة واحدة" : "يتكرر في الأيام المحددة"}</div>
               </div>
               <div className="grid gap-2">
-                <Label>Sound</Label>
+                <Label>الصوت</Label>
                 <Select value={newSound} onValueChange={setNewSound}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {SOUNDS.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                    {SOUNDS.map(s => <SelectItem key={s} value={s} dir="ltr">{s}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setIsAddModalOpen(false)}>Cancel</Button>
-              <Button onClick={addAlarm}>Save Alarm</Button>
+              <Button variant="outline" onClick={() => setIsAddModalOpen(false)}>إلغاء</Button>
+              <Button onClick={addAlarm}>حفظ المنبّه</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -303,15 +315,15 @@ export function AlarmClock() {
       {alarms.length === 0 ? (
         <Card className="flex flex-col items-center justify-center p-12 text-center text-muted-foreground border-dashed">
           <Clock className="w-16 h-16 mb-4 opacity-20" />
-          <h3 className="text-lg font-medium mb-1">No Alarms Set</h3>
-          <p className="text-sm">Click the button above to create your first alarm.</p>
+          <h3 className="text-lg font-medium mb-1">لا توجد منبّهات</h3>
+          <p className="text-sm">اضغط الزر أعلاه لإضافة أول منبّه.</p>
         </Card>
       ) : (
         <div className="grid gap-4">
           {alarms.map(alarm => (
             <Card key={alarm.id} className={`p-5 flex items-center justify-between transition-colors ${alarm.enabled ? 'glass border-primary/20' : 'bg-muted/30 opacity-70'}`}>
               <div className="flex flex-col gap-2">
-                <div className="flex items-baseline gap-3">
+                <div className="flex items-baseline gap-3" dir="ltr">
                   <span className="text-4xl font-bold font-mono tracking-tighter">{formatTimeDisplay(alarm.time).split(' ')[0]}</span>
                   <span className="text-lg font-medium text-muted-foreground">{formatTimeDisplay(alarm.time).split(' ')[1]}</span>
                 </div>
@@ -322,10 +334,10 @@ export function AlarmClock() {
                 <div className="flex gap-1 mt-1">
                   {DAYS.map(d => (
                     <span key={d} className={`text-[10px] w-5 h-5 flex items-center justify-center rounded-full ${alarm.days.includes(d) ? 'bg-primary/20 text-primary font-bold' : 'text-muted-foreground'}`}>
-                      {d.charAt(0)}
+                      {SHORT_ARABIC_DAYS[d]}
                     </span>
                   ))}
-                  {alarm.days.length === 0 && <span className="text-xs text-muted-foreground">Once</span>}
+                  {alarm.days.length === 0 && <span className="text-xs text-muted-foreground">مرة واحدة</span>}
                 </div>
               </div>
               <div className="flex items-center gap-6">
@@ -346,16 +358,16 @@ export function AlarmClock() {
           <div className="relative z-10 flex flex-col items-center text-center max-w-md w-full gap-8">
             <BellRing className="w-24 h-24 text-primary animate-bounce mb-4" />
             <div className="space-y-2">
-              <h2 className="text-6xl md:text-8xl font-bold font-mono tracking-tighter glow-text-primary">{formatTimeDisplay(firingAlarm.time)}</h2>
+              <h2 className="text-6xl md:text-8xl font-bold font-mono tracking-tighter glow-text-primary" dir="ltr">{formatTimeDisplay(firingAlarm.time)}</h2>
               <p className="text-2xl text-muted-foreground font-medium uppercase tracking-widest">{firingAlarm.label}</p>
             </div>
             
             <div className="flex flex-col w-full gap-4 mt-8">
               <Button size="lg" className="w-full h-16 text-xl rounded-2xl" onClick={dismissAlarm} data-testid="btn-dismiss-alarm">
-                Dismiss
+                إيقاف
               </Button>
               <Button size="lg" variant="outline" className="w-full h-16 text-xl rounded-2xl bg-background/50 backdrop-blur" onClick={snoozeAlarm} data-testid="btn-snooze-alarm">
-                Snooze 5 min
+                غفوة ٥ دقائق
               </Button>
             </div>
           </div>

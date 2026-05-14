@@ -19,11 +19,11 @@ export function CalendarSystems() {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6" data-testid="calendar-grid">
-      <CalendarCard title="Gregorian" value={gregorian} />
-      <CalendarCard title="Islamic / Hijri" value={getIslamicDate(now)} />
-      <CalendarCard title="Hebrew" value={getHebrewDate(now)} />
-      <CalendarCard title="Persian / Solar Hijri" value={getPersianDate(now)} />
-      <CalendarCard title="Chinese" value={getChineseDate(now)} />
+      <CalendarCard title="الميلادي - Gregorian" value={gregorian} />
+      <CalendarCard title="الهجري - Islamic" value={getIslamicDate(now)} />
+      <CalendarCard title="العبري - Hebrew" value={getHebrewDate(now)} />
+      <CalendarCard title="الفارسي (الشمسي) - Persian" value={getPersianDate(now)} />
+      <CalendarCard title="الصيني - Chinese" value={getChineseDate(now)} />
       <CalendarCard title="ISO 8601 Date" value={now.toISOString().split('T')[0]} />
     </div>
   );

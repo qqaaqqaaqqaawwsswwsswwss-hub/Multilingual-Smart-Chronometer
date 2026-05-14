@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
 import { Play, Pause, Upload, Music, Volume2, SkipBack, SkipForward } from "lucide-react";
 
 interface AmbientSound {
@@ -14,7 +15,7 @@ interface AmbientSound {
 const AMBIENT_SOUNDS: AmbientSound[] = [
   {
     id: "brown-noise",
-    name: "Brown Noise",
+    name: "ضوضاء بنية",
     description: "Deep, low-frequency soothing noise",
     generate: (ctx) => {
       const bufferSize = ctx.sampleRate * 2;
@@ -38,7 +39,7 @@ const AMBIENT_SOUNDS: AmbientSound[] = [
   },
   {
     id: "pink-noise",
-    name: "Pink Noise",
+    name: "ضوضاء وردية",
     description: "Balanced spectral noise",
     generate: (ctx) => {
       const bufferSize = ctx.sampleRate * 2;
@@ -68,7 +69,7 @@ const AMBIENT_SOUNDS: AmbientSound[] = [
   },
   {
     id: "white-noise",
-    name: "White Noise",
+    name: "ضوضاء بيضاء",
     description: "Flat spectrum random samples",
     generate: (ctx) => {
       const bufferSize = ctx.sampleRate * 2;
@@ -88,7 +89,7 @@ const AMBIENT_SOUNDS: AmbientSound[] = [
   },
   {
     id: "rain",
-    name: "Rain",
+    name: "صوت المطر",
     description: "Filtered brown noise with crackle",
     generate: (ctx) => {
       const bufferSize = ctx.sampleRate * 2;
@@ -116,7 +117,7 @@ const AMBIENT_SOUNDS: AmbientSound[] = [
   },
   {
     id: "lofi-cafe",
-    name: "Lo-Fi Cafe",
+    name: "كافيه لو-فاي",
     description: "Warm, hummy ambient feel",
     generate: (ctx) => {
       const src = ctx.createOscillator();
@@ -152,7 +153,7 @@ const AMBIENT_SOUNDS: AmbientSound[] = [
   },
   {
     id: "deep-focus",
-    name: "Deep Focus",
+    name: "تركيز عميق",
     description: "Very low frequency drone (60Hz + 120Hz)",
     generate: (ctx) => {
       const src = ctx.createOscillator();
@@ -324,7 +325,7 @@ export function MusicPlayer() {
       
       {/* Ambient Sounds */}
       <div className="flex-1 space-y-6">
-        <h2 className="text-2xl font-bold flex items-center gap-2"><Volume2 className="w-6 h-6 text-primary" /> Ambient Focus</h2>
+        <h2 className="text-2xl font-bold flex items-center gap-2"><Volume2 className="w-6 h-6 text-primary" /> أصوات التركيز</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {AMBIENT_SOUNDS.map(sound => {
             const isPlaying = playingAmbient[sound.id] !== undefined;
@@ -366,11 +367,11 @@ export function MusicPlayer() {
       {/* Local Player */}
       <div className="flex-1 space-y-6">
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold flex items-center gap-2"><Music className="w-6 h-6 text-primary" /> Local Player</h2>
+          <h2 className="text-2xl font-bold flex items-center gap-2"><Music className="w-6 h-6 text-primary" /> مشغّل الملفات</h2>
           <div>
             <Label htmlFor="music-upload" className="cursor-pointer">
               <div className="flex items-center gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/80 px-4 py-2 rounded-md text-sm font-medium transition-colors">
-                <Upload className="w-4 h-4" /> Upload Music
+                <Upload className="w-4 h-4" /> رفع موسيقى
               </div>
             </Label>
             <input id="music-upload" type="file" accept="audio/*" multiple className="hidden" onChange={handleFileUpload} />
@@ -380,19 +381,19 @@ export function MusicPlayer() {
         {tracks.length === 0 ? (
           <Card className="flex flex-col items-center justify-center p-12 text-center text-muted-foreground border-dashed">
             <Music className="w-16 h-16 mb-4 opacity-20" />
-            <h3 className="text-lg font-medium mb-1">No Music Loaded</h3>
-            <p className="text-sm">Upload audio files to listen while you work.</p>
+            <h3 className="text-lg font-medium mb-1">لا توجد موسيقى</h3>
+            <p className="text-sm">ارفع ملفات صوتية للاستماع أثناء العمل.</p>
           </Card>
         ) : (
           <Card className="p-0 overflow-hidden glass border-primary/20">
             <div className="p-6 border-b border-border/10 bg-muted/20">
-              <div className="w-full overflow-hidden mb-4 h-8 relative">
+              <div className="w-full overflow-hidden mb-4 h-8 relative" dir="ltr">
                 <div className={`whitespace-nowrap font-bold text-lg ${tracks[currentTrackIdx]?.name.length > 30 ? 'animate-marquee' : ''}`}>
                   {tracks[currentTrackIdx]?.name || "Select a track"}
                 </div>
               </div>
               
-              <div className="flex items-center justify-center gap-4 mb-4">
+              <div className="flex items-center justify-center gap-4 mb-4" dir="ltr">
                 <Button size="icon" variant="ghost" onClick={prevTrack}><SkipBack className="w-5 h-5" /></Button>
                 <Button size="icon" className="w-14 h-14 rounded-full" onClick={toggleLocalPlay}>
                   {isPlayingLocal ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
@@ -412,7 +413,7 @@ export function MusicPlayer() {
               </div>
             </div>
             
-            <div className="max-h-64 overflow-y-auto p-2">
+            <div className="max-h-64 overflow-y-auto p-2" dir="ltr">
               {tracks.map((track, idx) => (
                 <div 
                   key={idx} 
@@ -451,16 +452,16 @@ export function MusicPlayer() {
             <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
               <Music className="w-5 h-5 text-primary animate-pulse" />
             </div>
-            <div className="truncate pr-4">
+            <div className="truncate pl-4">
               <div className="text-sm font-bold truncate">
-                {isPlayingLocal && tracks[currentTrackIdx] ? tracks[currentTrackIdx].name : "Ambient Sounds"}
+                {isPlayingLocal && tracks[currentTrackIdx] ? tracks[currentTrackIdx].name : "أصوات التركيز"}
               </div>
               <div className="text-xs text-muted-foreground truncate">
-                {Object.keys(playingAmbient).length > 0 && "Playing: " + Object.keys(playingAmbient).map(id => AMBIENT_SOUNDS.find(s => s.id === id)?.name).join(', ')}
+                {Object.keys(playingAmbient).length > 0 && "يُشغَّل: " + Object.keys(playingAmbient).map(id => AMBIENT_SOUNDS.find(s => s.id === id)?.name).join('، ')}
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0" dir="ltr">
             {tracks.length > 0 && (
               <Button size="icon" variant="ghost" onClick={toggleLocalPlay} className="rounded-full">
                 {isPlayingLocal ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-1" />}
